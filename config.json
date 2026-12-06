@@ -1,0 +1,99 @@
+{
+  "groupName": "НАЗВАНИЕ ГРУППЫ",
+  "command": "^[•·*.]?\\s*soustic\\b",
+  "whatsappPackage": "com.whatsapp",
+  "adbTarget": "",
+
+  "pollSeconds": 3,
+  "cooldownSeconds": 20,
+  "maxQueue": 3,
+  "maxVideoAgeMinutes": 10,
+  "waitVideoSeconds": 90,
+  "ifNoSound": "send",
+  "keepScreenOn": true,
+
+  "video": {
+    "mode": "fit",
+    "size": 720,
+    "margin": 0,
+    "padColor": "black",
+    "maxSeconds": 8
+  },
+
+  "stopIfScreenSays": [
+    "Аккаунт на проверке",
+    "не может использовать WhatsApp",
+    "заблокирован",
+    "временно ограничен",
+    "under review",
+    "can no longer use WhatsApp",
+    "can't use WhatsApp"
+  ],
+
+  "steps": [
+    {
+      "name": "Открыть эмодзи и стикеры",
+      "find": { "any": [
+        { "idContains": "emoji", "region": [0.6, 1] },
+        { "labels": ["Эмодзи", "Смайл", "Emoji"], "region": [0.6, 1] }
+      ] }
+    },
+    {
+      "name": "Вкладка «Стикеры»",
+      "optional": true,
+      "find": { "any": [
+        { "exact": ["Стикеры", "Stickers"], "region": [0.3, 1] },
+        { "labels": ["Стикеры", "Stickers"], "region": [0.3, 1] },
+        { "idContains": "sticker", "region": [0.3, 1] }
+      ] }
+    },
+    {
+      "name": "Создать стикер",
+      "find": { "any": [
+        { "labels": ["Создать стикер", "Create sticker"] },
+        { "exact": ["Создать", "Create"] },
+        { "labels": ["Создать", "Create"], "region": [0.3, 1] }
+      ] }
+    },
+    {
+      "name": "Выбрать видео (самое новое)",
+      "firstMedia": true,
+      "timeout": 12
+    },
+    {
+      "name": "Кнопка звука",
+      "sound": true,
+      "timeout": 6,
+      "find": { "any": [
+        { "labels": ["Добавить звук", "Add sound"] },
+        { "labels": ["Звук", "Sound"], "notLabels": ["без звука", "выключить звук", "mute"] }
+      ] }
+    },
+    {
+      "name": "Звук из видео",
+      "sound": true,
+      "optional": true,
+      "timeout": 4,
+      "find": { "any": [
+        { "labels": ["Оригинальный", "Исходный", "из видео", "Звук видео", "Original"] }
+      ] }
+    },
+    {
+      "name": "Подтвердить звук",
+      "sound": true,
+      "optional": true,
+      "timeout": 4,
+      "find": { "any": [
+        { "exact": ["Готово", "Применить", "Сохранить", "Done", "Apply", "Save"] }
+      ] }
+    },
+    {
+      "name": "Отправить",
+      "timeout": 10,
+      "find": { "any": [
+        { "labels": ["Отправить", "Send"], "region": [0.5, 1], "pick": "bottom" },
+        { "idContains": "send", "region": [0.5, 1] }
+      ] }
+    }
+  ]
+}
