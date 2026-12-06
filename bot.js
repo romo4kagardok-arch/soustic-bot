@@ -271,7 +271,7 @@ async function main() {
     console.log('Сначала впиши название группы в config.json (поле "groupName").');
     process.exit(1);
   }
-  log(`Soustic-бот запускается. Устройство: ${await adb.ensure(config)}`);
+  log(`Soustic-бот v${flow.VERSION || '?'} запускается. Устройство: ${await adb.ensure(config)}`);
   if (config.keepScreenOn) await adb.keepScreenOn();
 
   if (TEST) return testRun();
