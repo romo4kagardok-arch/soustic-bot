@@ -107,6 +107,10 @@ function buildArgs(input, output, opt, codec) {
   return [
     '-hide_banner', '-loglevel', 'error', '-y',
     '-i', input,
+    // Старую дату съёмки убираем и ставим текущую — иначе галерея может
+    // поставить готовое видео не первым, а туда, когда снят оригинал
+    '-map_metadata', '-1',
+    '-metadata', `creation_time=${new Date().toISOString()}`,
     '-t', String(opt.maxSeconds || 8),
     '-map', '0:v:0', '-map', '0:a:0?',
     '-vf', filters,

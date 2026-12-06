@@ -113,6 +113,7 @@ function matches(n, sel, screen) {
     if (y < sel.region[0] || y > sel.region[1]) return false;
   }
   if (sel.cls && !n.cls.includes(sel.cls)) return false;
+  if (sel.clickable && !(n.clickable || (n.parent && n.parent.clickable))) return false;
   let ok = !(sel.labels || sel.exact || sel.idContains);
   if (sel.idContains && lower(shortId(n)).includes(lower(sel.idContains))) ok = true;
   if (sel.labels) {
@@ -125,7 +126,7 @@ function matches(n, sel, screen) {
     if (sel.exact.some((w) => w === t || w === d)) ok = true;
   }
   if (ok && sel.notLabels) {
-    const l = lower(label(n));
+    const l = lower(`${label(n)} ${shortId(n)}`);
     if (sel.notLabels.some((w) => l.includes(lower(w)))) ok = false;
   }
   return ok;
